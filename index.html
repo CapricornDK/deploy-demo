@@ -1,13 +1,24 @@
 <!doctype html>
-<html lang="hi">
+<html lang="hi" data-theme="green">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Deploy Demo</title>
   <style>
-    body { font-family: system-ui, sans-serif; background: #10231c; color: #f3f1e7; min-height: 100vh; margin: 0; display: grid; place-items: center; text-align: center; }
-    main { padding: 24px; }
-    button { font: inherit; padding: 12px 24px; border: 0; border-radius: 8px; background: #f2b84b; color: #10231c; cursor: pointer; }
+    /* हर theme के रंग: पीछे का, लिखाई का, बटन का, बटन की लिखाई का */
+    :root, [data-theme="green"] { --bg: #10231c; --text: #f3f1e7; --accent: #f2b84b; --on-accent: #10231c; }
+    [data-theme="blue"] { --bg: #0f1f3d; --text: #eef3ff; --accent: #7cc4ff; --on-accent: #0f1f3d; }
+    [data-theme="maroon"] { --bg: #3a0f1e; --text: #ffeef0; --accent: #ff9e80; --on-accent: #3a0f1e; }
+    [data-theme="light"] { --bg: #f7f7f4; --text: #1f2422; --accent: #1f6b4f; --on-accent: #ffffff; }
+
+    body { font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; margin: 0; display: grid; place-items: center; text-align: center; transition: background .2s, color .2s; }
+    main { padding: 24px 80px; }
+    #btn { font: inherit; padding: 12px 24px; border: 0; border-radius: 8px; background: var(--accent); color: var(--on-accent); cursor: pointer; }
+
+    .themes { position: fixed; right: 16px; top: 50%; transform: translateY(-50%); display: grid; gap: 12px; }
+    .themes button { width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 2px solid var(--text); background: linear-gradient(135deg, var(--bg) 50%, var(--accent) 50%); cursor: pointer; }
+    .themes button[aria-pressed="true"] { outline: 3px solid var(--ring); outline-offset: 2px; }
+    .themes { --ring: var(--accent); }
   </style>
 </head>
 <body>
@@ -16,6 +27,12 @@
     <p>यह page GitHub Actions ने deploy किया है।</p>
     <button id="btn">क्लिक: <span id="count">0</span></button>
   </main>
+  <div class="themes" role="group" aria-label="Color theme">
+    <button data-theme="green" data-pick="green" aria-label="हरा" title="हरा"></button>
+    <button data-theme="blue" data-pick="blue" aria-label="नीला" title="नीला"></button>
+    <button data-theme="maroon" data-pick="maroon" aria-label="मैरून" title="मैरून"></button>
+    <button data-theme="light" data-pick="light" aria-label="हल्का" title="हल्का"></button>
+  </div>
   <script src="app.js"></script>
 </body>
 </html>
